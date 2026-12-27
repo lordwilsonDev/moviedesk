@@ -28,8 +28,11 @@ Initial public Rust CLI release candidate (draft; not yet published).
 ### Verification boundary
 
 - Tested on Linux x86-64 in a container.
-- macOS ARM64/M1: **UNTESTED** in this release. GitHub cold-download test is
-  still pending.
+- Linux x86-64 and macOS 15 ARM64 CI builds passed unit tests, negative
+  controls, doctor, the synthetic 4K demo, watchdog, and packaging (GitHub
+  Actions run 52062190321).
+- The M1 Mac mini cold-download test is still pending. This release does not
+  claim M1 performance.
 - This CLI does not yet port the full Python v0.1.1 user-media ingest, editing,
   image preparation, or compiler pipeline. It is the standalone executable
   foundation: preflight, synthetic 4K render, timeline codec, cache, and
