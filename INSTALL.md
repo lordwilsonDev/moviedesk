@@ -1,6 +1,6 @@
 # Install MovieDesk CLI v0.2.0
 
-Status: **draft release candidate.** The links below become live only after the GitHub release is published. Publication is blocked until Wilson completes the M1 cold-download test and approves it.
+Status: **draft release candidate.** The links below become live only after the GitHub release is published. GitHub Actions CI passed on Linux x86-64 and macOS 15 ARM64. Publication is blocked until Wilson completes the M1 cold-download test and approves it.
 
 ## Required tools
 
