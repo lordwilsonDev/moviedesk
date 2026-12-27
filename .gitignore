@@ -1,0 +1,8 @@
+/target/
+/dist/
+/.demo-work/
+__pycache__/
+*.pyc
+.venv/
+*.tmp
+*.tmp.*
