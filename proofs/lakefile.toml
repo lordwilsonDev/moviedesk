@@ -1,0 +1,5 @@
+name = "movieclock"
+version = "0.1.0"
+defaultTargets = ["MovieClock"]
+[[lean_lib]]
+name = "MovieClock"
