@@ -4,7 +4,7 @@ Standalone Rust executable for the MovieDesk media pipeline.
 
 Version: **0.2.0** (release candidate). This is a clean-room public repository, separate from the private v0.1.1 media engine archive.
 
-Status: **draft; not yet published.** Linux x86-64 checks pass on the build host. The macOS ARM64 build and the cold-download test on the Mac mini M1 are pending. The GitHub release stays in **Draft** until Wilson completes that test and approves publication.
+Status: **draft; not yet published.** Linux x86-64 checks pass on the build host. GitHub Actions CI passed on Linux x86-64 and macOS 15 ARM64. The cold-download test on the Mac mini M1 is pending. The GitHub release stays in **Draft** until Wilson completes that test and approves publication.
 
 ## What this CLI does
 
@@ -58,6 +58,7 @@ Results:
 | Watchdog self-test | PASS; 2 process-group members, 0 orphans after kill |
 | Unit tests | 3 passed |
 | Negative controls | 6 passed: truncated timeline, corrupt timeline payload, missing FFmpeg, `--fresh` cache preservation, symlink rejection, watchdog zero-orphan kill |
+| GitHub Actions CI, run 52062190321 | PASS on Linux x86-64 and macOS 15 ARM64: build, `cargo test`, `doctor`, demo, watchdog, packaging |
 
 ## Quick start
 
@@ -100,7 +101,7 @@ No Rust crates are used. `Cargo.lock` pins the package metadata. The binary is b
 - [x] Linux x86-64 build, doctor, demo, timeline, watchdog, and negative controls pass on the build host.
 - [x] Archive contains checksums and provenance; workflow pins Rust and all Actions.
 - [x] README separates proven local results from unproven claims.
-- [ ] macOS ARM64 CI build and demo gate pass (CI pending).
+- [x] macOS ARM64 CI build and demo gate pass (GitHub Actions run 52062190321, macOS 15 runner).
 - [ ] Cold download from GitHub Releases verified by `SHA256SUMS.txt` on the M1 Mac Mini (pending).
 - [ ] Wilson approves the release and flips the draft to published (pending).
 
