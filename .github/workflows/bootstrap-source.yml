@@ -1,0 +1,34 @@
+name: bootstrap-source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Import pinned source snapshot
+        env:
+          SRC_URL: https://envs.sh/5YAtWXyh.gz
+          SRC_SHA256: 8d905430c6b3e697c99f53f7cd0c299af383c8e35fdaf2d34e06705e65c6cfb2
+        run: |
+          curl -fsSL "$SRC_URL" -o /tmp/moviedesk-src.tar.gz
+          echo "$SRC_SHA256  /tmp/moviedesk-src.tar.gz" | sha256sum -c -
+          rm -rf /tmp/moviedesk-src
+          mkdir -p /tmp/moviedesk-src
+          tar -xzf /tmp/moviedesk-src.tar.gz -C /tmp/moviedesk-src
+          cp -a /tmp/moviedesk-src/moviedesk-cli/. .
+          rm -f .github/workflows/bootstrap-source.yml .github/workflows/permission-test.yml
+          git config user.name "lordwilsonDev"
+          git config user.email "lordwilsonDev@users.noreply.github.com"
+          git add -A
+          git commit -m "Import MovieDesk CLI v0.2.0 source snapshot"
+          git push origin HEAD:main
